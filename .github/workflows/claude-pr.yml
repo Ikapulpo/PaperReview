@@ -229,6 +229,7 @@ jobs:
         with:
           ref: ${{ needs.review.outputs.branch }}
           fetch-depth: 0
+          persist-credentials: false # checkout のトークンが残ると push が github-actions 名義になり、CI とレビューが承認待ちで止まる
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -279,6 +280,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         if: env.TOKEN != ''
+        with:
+          persist-credentials: false # checkout のトークンが残ると push が github-actions 名義になり、CI とレビューが承認待ちで止まる
       - uses: anthropics/claude-code-action@v1
         if: env.TOKEN != ''
         with:
